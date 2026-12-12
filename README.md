@@ -1,56 +1,106 @@
-# Welcome to your Expo app 👋
+# TasksHub – Mobile Task Management Application
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Overview
+TasksHub is a mobile task management application developed using React Native and Expo as part of the Mobile Application Development Practical Tutorial 07 at the University of Kelaniya.
 
-## Get started
+The application allows users to create and save tasks, receive local notifications, manage student profile details, and select profile images from their device gallery.
 
-1. Install dependencies
+## Technologies Used
+- React Native
+- Expo
+- TypeScript
+- Expo Router
+- AsyncStorage
+- Expo Notifications
+- Expo Image Picker
+- MaterialCommunityIcons
 
-   ```bash
-   npm install
-   ```
+## Main Features
 
-2. Start the app
+### 1. Dashboard
+- Displays saved tasks.
+- Retrieves task data from AsyncStorage.
+- Uses useFocusEffect to refresh tasks when returning to Dashboard.
+- Provides navigation to Add Task.
 
-   ```bash
-   npx expo start
-   ```
+### 2. Add Task
+- Accepts task names and descriptions.
+- Validates user inputs.
+- Saves tasks using AsyncStorage.
+- Uses JSON.stringify() and JSON.parse().
+- Triggers local notifications after successfully saving tasks.
 
-In the output, you'll find options to open the app in a
+### 3. Profile
+- Stores student name and student ID.
+- Selects profile images from the device gallery.
+- Saves profile information locally.
+- Provides functionality to clear stored data.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### 4. Navigation
+- Bottom tab navigation for Dashboard and Profile.
+- Stack navigation for the Add Task screen.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 5. Keyboard Handling
+- Uses KeyboardAvoidingView and ScrollView.
+- Supports improved form accessibility when the keyboard is displayed.
 
-## Get a fresh project
+## Project Structure
 
-When you're ready, run:
+```text
+src/
+└── app/
+    ├── _layout.tsx
+    ├── add-task.tsx
+    └── (tabs)/
+        ├── _layout.tsx
+        ├── index.tsx
+        └── profile.tsx
 
-```bash
-npm run reset-project
+Output_Screens/
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Installation and Setup
 
-### Other setup steps
+Clone the repository:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd TasksHub
+npm install
+```
 
-## Learn more
+Install dependencies if required:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npx expo install
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Start the application:
 
-## Join the community
+```bash
+npx expo start
+```
 
-Join our community of developers creating universal apps.
+Open the application using Expo Go.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Practical Learning Outcomes
+
+- Understanding component state and persistent storage.
+- Implementing AsyncStorage.
+- Managing JSON data.
+- Implementing hybrid navigation using Expo Router.
+- Scheduling local notifications.
+- Integrating Image Picker.
+- Managing user profile information.
+- Implementing useFocusEffect.
+
+## Output Screenshots
+
+Application screenshots and Image Picker proof are available in the Output_Screens folder.
+
+## Developer
+
+**Name:** A.L.H.K. LIYANAGE  
+**Student ID:** PS/2022/100
+**Course:** Mobile Application Development  
+**University:** University of Kelaniya
